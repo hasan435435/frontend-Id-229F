@@ -1,0 +1,243 @@
+:root {
+  --primary-color: #2563EB;
+  --primary-hover: #1D4ED8;
+  --primary-tint: #EFF6FF;
+  --dark-color: #263238;
+  --text-body: #4D4D4D;
+  --text-muted: #717171;
+  --bg-silver: #F5F7FA;
+  --white: #FFFFFF;
+
+  --shadow-sm: 0px 2px 4px rgba(171, 190, 209, 0.4);
+  --shadow-lg: 0px 8px 16px rgba(171, 190, 209, 0.4);
+}
+
+/* Base */
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--text-body);
+  background: var(--white);
+}
+
+h1, h2, h3, h4 {
+  color: var(--dark-color);
+  font-weight: 600;
+}
+
+h1 { font-size: 64px; line-height: 76px; }
+h2 { font-size: 36px; line-height: 44px; }
+h3 { font-size: 28px; line-height: 36px; }
+h4 { font-size: 20px; line-height: 28px; }
+
+.body-1 { font-size: 18px; line-height: 28px; }
+.body-2 { font-size: 16px; line-height: 24px; }
+.body-3 { font-size: 14px; line-height: 20px; }
+
+.text-brand { color: var(--primary-color); }
+
+html { scroll-padding-top: 84px; }
+
+/* Figma grid: 1440 frame, 144px side margins = 1152px content */
+@media (min-width: 1200px) {
+  .container { max-width: 1176px; }
+}
+
+/* Buttons */
+.btn-brand {
+  --bs-btn-color: var(--white);
+  --bs-btn-bg: var(--primary-color);
+  --bs-btn-border-color: var(--primary-color);
+  --bs-btn-hover-color: var(--white);
+  --bs-btn-hover-bg: var(--primary-hover);
+  --bs-btn-hover-border-color: var(--primary-hover);
+  --bs-btn-active-color: var(--white);
+  --bs-btn-active-bg: var(--primary-hover);
+  --bs-btn-active-border-color: var(--primary-hover);
+  --bs-btn-padding-x: 32px;
+  --bs-btn-padding-y: 10px;
+  --bs-btn-font-size: 16px;
+  --bs-btn-font-weight: 500;
+  --bs-btn-border-radius: 4px;
+}
+
+.btn-brand:focus-visible,
+.nav-link:focus-visible,
+.brand:focus-visible {
+  outline: 3px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+/* Navbar */
+.site-nav {
+  background: var(--white);
+  padding: 16px 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.brand,
+.brand:hover {
+  color: var(--dark-color);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.brand i { color: var(--primary-color); }
+
+.site-nav .nav-link { color: var(--text-body); }
+
+.site-nav .nav-link:hover,
+.site-nav .nav-link.active { color: var(--primary-color); }
+
+/* Hero */
+.hero {
+  background: var(--bg-silver);
+  padding: 96px 0 24px;
+}
+
+.hero-title { margin-bottom: 16px; }
+
+.hero-subtitle {
+  color: var(--text-muted);
+  margin-bottom: 32px;
+}
+
+.hero-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 48px;
+}
+
+.hero-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--primary-color);
+  opacity: 0.25;
+}
+
+.hero-dots .active { opacity: 1; }
+
+/* Sections */
+.section { padding: 64px 0; }
+.narrow-title { max-width: 560px; }
+
+/* Clients */
+.client-logo {
+  width: 56px;
+  height: 48px;
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 3;
+}
+
+/* Community cards */
+.community-card {
+  background: var(--white);
+  padding: 24px 32px;
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s;
+}
+.community-card:hover { box-shadow: var(--shadow-lg); }
+.community-card h3 { margin: 16px 0 8px; }
+
+.icon-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 64px;
+  height: 56px;
+  border-radius: 24px 8px;
+  background: var(--primary-tint);
+  color: var(--primary-color);
+  font-size: 32px;
+}
+
+/* Stats */
+.stats { background: var(--bg-silver); padding: 64px 0; }
+.stat-icon { font-size: 40px; color: var(--primary-color); }
+.stat-number {
+  margin: 0;
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 700;
+  color: var(--dark-color);
+}
+.text-secondary-brand { color: var(--text-muted); }
+
+.brand-link { color: var(--primary-color); font-weight: 500; text-decoration: none; }
+.brand-link:hover { color: var(--primary-hover); text-decoration: underline; }
+
+/* Testimonial */
+.testimonial { background: var(--bg-silver); padding: 32px 0; }
+.customer-img { width: 326px; aspect-ratio: 1; object-fit: cover; border-radius: 8px; }
+
+/* Blog */
+.blog-intro { max-width: 660px; }
+.blog-card { display: flex; flex-direction: column; max-width: 400px; margin: 0 auto; }
+.blog-img { width: 100%; height: auto; aspect-ratio: 368 / 286; object-fit: cover; border-radius: 8px; }
+.blog-box {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  margin: -80px 24px 0;
+  padding: 16px;
+  background: var(--white);
+  border-radius: 8px;
+  box-shadow: var(--shadow-lg);
+}
+.blog-box h3 { margin: 0; color: var(--text-muted); }
+
+/* CTA */
+.cta { background: var(--bg-silver); padding: 48px 0; }
+.cta-title { max-width: 900px; margin-bottom: 32px; font-size: 64px; line-height: 76px; }
+
+/* Footer */
+.site-footer { background: var(--dark-color); color: var(--white); padding: 64px 0; }
+.footer-brand, .footer-brand:hover { color: var(--white); text-decoration: none; }
+.site-footer .footer-brand i { color: var(--primary-color); }
+.footer-title { color: var(--white); font-size: 20px; line-height: 28px; margin-bottom: 24px; }
+.footer-links li { margin-bottom: 12px; font-size: 14px; }
+.site-footer a { text-decoration: none; }
+.footer-links a { color: var(--white); }
+.footer-links a:hover { text-decoration: underline; }
+.social a {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--white);
+}
+.social a:hover { background: var(--primary-color); }
+.newsletter .form-control,
+.newsletter .btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: 0;
+  color: var(--white);
+}
+.newsletter .form-control::placeholder { color: #D9DBE1; }
+.newsletter .btn:hover { background: var(--primary-color); }
+.site-footer a:focus-visible,
+.newsletter .form-control:focus-visible,
+.newsletter .btn:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; box-shadow: none; }
+
+/* Tablet and mobile */
+@media (max-width: 991.98px) {
+  .hero { padding-top: 48px; }
+  h1 { font-size: 48px; line-height: 58px; }
+  .cta-title { font-size: 48px; line-height: 58px; }
+}
+
+@media (max-width: 575.98px) {
+  h1 { font-size: 36px; line-height: 44px; }
+  h2 { font-size: 28px; line-height: 36px; }
+  h3 { font-size: 22px; line-height: 30px; }
+  .cta-title { font-size: 32px; line-height: 40px; }
+}
